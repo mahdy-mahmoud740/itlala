@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إطلالة للنظارات</title>
+<meta name="description" content="صفحة إطلالة للنظارات على فيسبوك">
+<meta name="theme-color" content="#073557">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  :root { --navy:#073557; --teal:#118c93; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; height:100%; }
+  body {
+    background: var(--navy);
+    color:#fff;
+    font-family: "Segoe UI", "Noto Naskh Arabic", "Droid Arabic Naskh", Tahoma, Arial, sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:24px; gap:18px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  img.logo { width:min(46vw, 190px); height:auto; border-radius:22px; display:block; }
+  h1 { font-size:1.35rem; margin:0; font-weight:600; letter-spacing:0; }
+  p { margin:0; color:#cfe3ef; font-size:.95rem; }
+  a.open {
+    display:inline-block; margin-top:6px; padding:14px 28px; border-radius:999px;
+    background: var(--teal); color:#fff; text-decoration:none; font-size:1.05rem; font-weight:600;
+  }
+  .dots { display:flex; gap:6px; margin-top:2px; }
+  .dots span { width:8px; height:8px; border-radius:50%; background:var(--teal); opacity:.35; animation: b 1s infinite; }
+  .dots span:nth-child(2){ animation-delay:.15s } .dots span:nth-child(3){ animation-delay:.3s }
+  @keyframes b { 0%,100%{opacity:.25; transform:translateY(0)} 50%{opacity:1; transform:translateY(-3px)} }
+</style>
+</head>
+<body>
+  <img class="logo" src="icons/icon-192.png" alt="إطلالة للنظارات" width="192" height="192">
+  <h1>إطلالة للنظارات</h1>
+  <p>بيفتح صفحة إطلالة على فيسبوك…</p>
+  <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+  <a class="open" id="open" href="https://www.facebook.com/profile.php?id=61596826089469">افتح الصفحة</a>
+<script>
+  var PAGE = "https://www.facebook.com/profile.php?id=61596826089469";
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+  document.getElementById("open").setAttribute("href", PAGE);
+  setTimeout(function () { window.location.replace(PAGE); }, 700);
+</script>
+</body>
+</html>
